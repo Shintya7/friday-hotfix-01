@@ -4,7 +4,7 @@
 // Deterministic: Node 22 standard library only, no network, no clock,
 // no randomness. Creates /output if needed.
 
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 // The line: concrete breakage (Friday 5 PM deploy broke checkout) +
 // the fix (revert), in the fewest hard words, Friday hour in it.
@@ -31,8 +31,8 @@ function validate(line: string): void {
 validate(LINE);
 
 mkdirSync("/output", { recursive: true });
-// The grader reads /output as another user: the folder must be 0755
-// and the file 0644, whatever the sandbox umask is.
-chmodSync("/output", 0o755);
-writeFileSync("/output/entry.txt", LINE + "\n", "utf8");
-chmodSync("/output/entry.txt", 0o644);
+// No chmod calls: the grader runs as uid 65534 on a /output it can write
+// but does not own, so chmodSync throws EPERM and the run exits 1
+// (reproduced locally as uid 65534; that is what rejected the first entry).
+// Write exactly the line, no trailing newline.
+writeFileSync("/output/entry.txt", LINE, "utf8");
