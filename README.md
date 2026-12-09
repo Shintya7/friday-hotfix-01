@@ -21,7 +21,12 @@ cat /output/entry.txt
 ## What the program does
 
 `main.ts` writes exactly one commit message — one line for a Friday 5 PM
-production hotfix — to `/output/entry.txt`.
+production hotfix — to `/output/entry.txt`:
+
+> `fix: revert Friday 5 PM deploy that broke checkout` (50 characters)
+
+The line names what broke (the Friday 5 PM deploy broke checkout) and that
+it is fixed (revert), in the fewest hard words, with the Friday hour in it.
 
 The program is deterministic: Node 22 standard library only, no network, no
 clock, no randomness. It creates `/output` if needed, self-checks the scorer's
